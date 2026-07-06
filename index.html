@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>校园大使 Spring Semester 复盘 (3/4 - 5/12)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-subtle: #fafafa;
+  --fg-primary: #1a1a1a;
+  --fg-secondary: #585858;
+  --fg-tertiary: #8a8a8a;
+  --stroke-primary: #e5e5e5;
+  --stroke-secondary: #eeeeee;
+  --stroke-tertiary: #f0f0f0;
+  --accent: #2563eb;
+  --accent-bg: rgba(37, 99, 235, 0.08);
+  --success: #16a34a;
+  --success-bg: rgba(22, 163, 74, 0.08);
+  --warning: #d97706;
+  --warning-bg: rgba(217, 119, 6, 0.10);
+  --danger: #dc2626;
+  --danger-bg: rgba(220, 38, 38, 0.08);
+  --info: #0ea5e9;
+  --info-bg: rgba(14, 165, 233, 0.08);
+  --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-size: 14px;
+  line-height: 1.55;
+  padding: 56px 32px 96px;
+}
+
+.wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+
+h1 { font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+h2 { font-size: 16px; font-weight: 600; letter-spacing: -0.005em; }
+h3 { font-size: 13px; font-weight: 600; color: var(--fg-primary); }
+.kicker { font-size: 11px; font-weight: 500; color: var(--fg-tertiary); }
+.muted { color: var(--fg-secondary); font-size: 13px; }
+.muted-sm { color: var(--fg-tertiary); font-size: 12px; }
+strong { font-weight: 600; }
+
+.pills { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.pill { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 500; border: 1px solid var(--stroke-primary); color: var(--fg-secondary); background: var(--bg); }
+.pill.active { background: var(--accent-bg); color: var(--accent); border-color: transparent; }
+.pill.neutral { background: var(--bg-subtle); }
+.pill.success { background: var(--success-bg); color: var(--success); border-color: transparent; }
+.pill.danger { background: var(--danger-bg); color: var(--danger); border-color: transparent; }
+.pill.warning { background: var(--warning-bg); color: var(--warning); border-color: transparent; }
+.pill.info { background: var(--info-bg); color: var(--info); border-color: transparent; }
+
+.grid { display: grid; gap: 12px; }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-2 { grid-template-columns: 1fr 1fr; }
+.grid-2-12 { grid-template-columns: 1.2fr 1fr; gap: 16px; }
+@media (max-width: 900px) {
+  .grid-4, .grid-3 { grid-template-columns: 1fr; }
+  .grid-2, .grid-2-12 { grid-template-columns: 1fr; }
+}
+
+.stat { border: 1px solid var(--stroke-primary); border-radius: 8px; padding: 14px 16px; background: var(--bg); display: flex; flex-direction: column; gap: 4px; }
+.stat-value { font-size: 22px; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
+.stat-label { font-size: 11px; color: var(--fg-tertiary); font-weight: 500; }
+.stat.tone-info .stat-value { color: var(--accent); }
+.stat.tone-success .stat-value { color: var(--success); }
+.stat.tone-warning .stat-value { color: var(--warning); }
+.stat.tone-danger .stat-value { color: var(--danger); }
+
+hr { border: none; border-top: 1px solid var(--stroke-secondary); margin: 4px 0; }
+
+.table-wrap { border: 1px solid var(--stroke-primary); border-radius: 8px; overflow: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--stroke-tertiary); white-space: nowrap; }
+th { background: var(--bg-subtle); font-weight: 600; font-size: 11px; color: var(--fg-secondary); border-bottom: 1px solid var(--stroke-primary); }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.bold { font-weight: 600; }
+tr.tone-info { background: var(--info-bg); }
+tr.tone-success { background: var(--success-bg); }
+tr.tone-warning { background: var(--warning-bg); }
+tr.tone-danger { background: var(--danger-bg); }
+tr.tone-neutral { background: var(--bg-subtle); }
+.striped tr:nth-child(even) { background: var(--bg-subtle); }
+.cell-pill { display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 500; }
+.cell-pill.ios { background: var(--accent-bg); color: var(--accent); }
+.cell-pill.web { background: var(--bg-subtle); color: var(--fg-secondary); border: 1px solid var(--stroke-primary); }
+
+.callout { border: 1px solid var(--stroke-primary); border-radius: 8px; padding: 16px 18px; background: var(--bg); display: flex; flex-direction: column; gap: 8px; }
+.callout-title { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.callout-title::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--fg-tertiary); flex-shrink: 0; }
+.callout p { font-size: 13px; color: var(--fg-secondary); line-height: 1.7; }
+.callout p strong { color: var(--fg-primary); }
+.callout.info { background: var(--info-bg); border-color: transparent; }
+.callout.info .callout-title { color: var(--info); }
+.callout.info .callout-title::before { background: var(--info); }
+.callout.success { background: var(--success-bg); border-color: transparent; }
+.callout.success .callout-title { color: var(--success); }
+.callout.success .callout-title::before { background: var(--success); }
+.callout.warning { background: var(--warning-bg); border-color: transparent; }
+.callout.warning .callout-title { color: var(--warning); }
+.callout.warning .callout-title::before { background: var(--warning); }
+.callout.danger { background: var(--danger-bg); border-color: transparent; }
+.callout.danger .callout-title { color: var(--danger); }
+.callout.danger .callout-title::before { background: var(--danger); }
+
+.chart-box { border: 1px solid var(--stroke-primary); border-radius: 8px; padding: 14px; background: var(--bg); }
+.chart-wrap { position: relative; width: 100%; }
+.chart-wrap.h-220 { height: 220px; }
+.chart-wrap.h-260 { height: 260px; }
+.section { display: flex; flex-direction: column; gap: 12px; }
+.spacer-sm { height: 4px; }
+
+.section-divider {
+  display: flex; flex-direction: column; gap: 8px;
+}
+.section-divider .pills { margin-bottom: 4px; }
+.section-divider h1 { font-size: 28px; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--stroke-secondary); font-size: 11px; color: var(--fg-tertiary); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+.hero-total { border: 1px solid var(--stroke-primary); border-radius: 12px; padding: 22px 24px; background: linear-gradient(135deg, rgba(37,99,235,0.07), rgba(14,165,233,0.04)); display: flex; flex-direction: column; gap: 4px; }
+.hero-total-value { font-size: 46px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.02; color: var(--accent); }
+.hero-total-label { font-size: 12px; color: var(--fg-secondary); font-weight: 500; }
+.stat.platform-tt { border-left: 3px solid #111827; }
+.stat.platform-ig { border-left: 3px solid #e1306c; }
+.stat.platform-yt { border-left: 3px solid #ff0000; }
+.stat.platform-ig .stat-value { color: #d62976; }
+.stat.platform-yt .stat-value { color: #dc2626; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="section">
+    <h1>校园大使 Spring Semester 复盘 (3/4 - 5/12)</h1>
+    <div class="pills">
+      <span class="pill active">70 天</span>
+      <span class="pill neutral">~170 大使 · 9 Coach</span>
+      <span class="pill neutral">TikTok / IG / YouTube</span>
+      <span class="muted-sm">全平台总播放为原始口径；OKR / 质量分析用去 trend + 手播 口径 · 花费拆分 Web 15% / iOS 85% · popup 系数 Web 0.70 / iOS 0.90</span>
+    </div>
+  </div>
+
+  <!-- 全平台播放规模 -->
+  <div class="section">
+    <div class="grid grid-2-12">
+      <div class="section" style="gap: 12px;">
+        <div class="hero-total">
+          <div class="hero-total-value">117.6M</div>
+          <div class="hero-total-label">Spring Semester 全平台总播放 (3/4 - 5/12 · 原始口径，含 trend / 手播)</div>
+        </div>
+        <div class="grid grid-3">
+          <div class="stat platform-tt"><div class="stat-value">46.35M</div><div class="stat-label">TikTok · 占 39.4%</div></div>
+          <div class="stat platform-ig"><div class="stat-value">33.84M</div><div class="stat-label">Instagram · 占 28.8%</div></div>
+          <div class="stat platform-yt"><div class="stat-value">37.41M</div><div class="stat-label">YouTube · 占 31.8%</div></div>
+        </div>
+        <p class="muted-sm">三平台播放较均衡，TikTok 领先但未一家独大 —— Spring Semester 的内容分发已跨平台铺开。下文 OKR 与 TT 视频分档使用<strong>去 trend + 手播</strong>后的 TikTok 口径 <strong>28.22M</strong>（约为原始 46.35M 的 61%）。</p>
+      </div>
+      <div class="chart-box">
+        <div class="chart-wrap h-260"><canvas id="platformPie"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout info">
+    <div class="callout-title">阅读顺序</div>
+    <p><strong>① 总览大盘</strong> → <strong>② 4 月 OKR + 平台付费（重点）</strong> → <strong>③ 4 月 分端 × 渠道</strong> → <strong>④ 5/7-5/13 近况</strong> → <strong>⑤ 3 月 + 4 月 全周期累计</strong> → <strong>⑥-⑧ 视频 / 花费 / 关键发现</strong>。</p>
+    <p>3 月已单独复盘过，本报告不再展开拆解。5 月数据观察期太短（最早 5/7 也只过了 1 周），仅作短期信号看，不并入累计。</p>
+  </div>
+
+  <hr/>
+
+  <!-- 总览大盘 -->
+  <div class="section">
+    <h2>Spring Semester 总览大盘</h2>
+    <p class="muted-sm">上排：10 周规模指标 (3/4 - 5/12)；下排：3 月 + 4 月 累计效率 (5 月剔除)。</p>
+    <div class="grid grid-2">
+      <div class="stat"><div class="stat-value">$188,380</div><div class="stat-label">10 周项目净花费</div></div>
+      <div class="stat tone-info"><div class="stat-value">28.22M</div><div class="stat-label">10 周 TT Views (去 trend + 手播 · 原始 46.35M)</div></div>
+    </div>
+    <div class="grid grid-2">
+      <div class="stat tone-success"><div class="stat-value">$0.81</div><div class="stat-label">Total CPI (花费/Install)</div></div>
+      <div class="stat tone-danger"><div class="stat-value">$32.43</div><div class="stat-label">Total CPA (花费/付费)</div></div>
+    </div>
+  </div>
+
+  <hr/>
+
+  <!-- ① 4 月 OKR -->
+  <div class="section">
+    <h2>① 4 月 OKR 达成（重点）— 对标 Final 目标</h2>
+    <p class="muted">4 月是项目唯一对标 Final 目标的完整月，是"稳态期"指标。单贴均值已达成 ✓，腰部和爆款率仍是缺口。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>指标</th><th class="num">Final 目标</th><th class="num">3 月实际</th><th class="num">4 月实际</th><th class="num">4 月达成率</th><th class="num">10 周累计 (参考)</th></tr></thead>
+        <tbody>
+          <tr class="tone-info"><td><strong>TT 月度 Views</strong></td><td class="num">20M</td><td class="num muted">6.8M</td><td class="num">13.5M</td><td class="num">67.33%</td><td class="num">28.22M</td></tr>
+          <tr class="tone-info"><td><strong>TT 发布条数</strong></td><td class="num">4,400</td><td class="num muted">2,005</td><td class="num">2,954</td><td class="num">67.14%</td><td class="num">6,074</td></tr>
+          <tr class="tone-success"><td><strong>TT 单贴均值播放</strong></td><td class="num">4,500</td><td class="num muted">3,415</td><td class="num">4,558</td><td class="num">101.29% ✓</td><td class="num">4,646</td></tr>
+          <tr class="tone-warning"><td>★ <strong>&lt;5k 炮灰率 (↓先行)</strong></td><td class="num">≤85% (3,740条)</td><td class="num muted">92.90% (3,960条)</td><td class="num">91.23% (2,695条)</td><td class="num">差 6.23 pts</td><td class="num">91.16% (5,537条)</td></tr>
+          <tr class="tone-danger"><td>★★ <strong>10k+ 腰部</strong></td><td class="num">10.0% (440条)</td><td class="num muted">3.7% (74条)</td><td class="num">2.74% (81条)</td><td class="num">18.41%</td><td class="num">3.4% (208条)</td></tr>
+          <tr class="tone-warning"><td>★★★ <strong>100k+ 爆款 (核心)</strong></td><td class="num">1% (44条)</td><td class="num muted">0.4% (9条)</td><td class="num">0.51% (15条)</td><td class="num">34.09%</td><td class="num">0.54% (33条)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted-sm">注：本表 TT Views 为<strong>去 trend + 手播</strong>口径（10 周累计 28.22M，用于对标 Final 目标与质量分析）；含全部视频的 TikTok 原始播放为 <strong>46.35M</strong>。</p>
+  </div>
+
+  <hr/>
+
+  <!-- ② 4 月 平台付费 -->
+  <div class="section">
+    <h2>② 4 月 平台付费汇总 (4/1 - 4/30)</h2>
+    <p class="muted">4 月项目花费 $73,409，<strong>累计营收 $30,069，ROI 40.96%</strong>。<strong>Web ROI 97.28% 几乎回本</strong>。iOS 用 38.4% 用户量贡献 64.4% 营收。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>平台</th><th class="num">项目花费 ($)</th><th class="num">用户</th><th class="num">注册</th><th class="num">注册率</th><th class="num">预估 Install</th><th class="num">付费</th><th class="num">付费率</th><th class="num">营收 ($)</th><th class="num">ARPPU ($)</th></tr></thead>
+        <tbody>
+          <tr class="tone-info"><td class="bold">Total</td><td class="num bold">$73,409</td><td class="num">55,978</td><td class="num">52,886</td><td class="num">94.48%</td><td class="num">69,702</td><td class="num">2,134</td><td class="num">3.81%</td><td class="num">$30,069.14</td><td class="num">$14.09</td></tr>
+          <tr><td class="bold">iOS</td><td class="num">$62,398</td><td class="num">21,511</td><td class="num">18,419</td><td class="num">85.62%</td><td class="num">20,463</td><td class="num">1,387</td><td class="num">6.45%</td><td class="num">$19,357.36</td><td class="num">$13.96</td></tr>
+          <tr><td class="bold">Web</td><td class="num">$11,011</td><td class="num">34,467</td><td class="num">34,467</td><td class="num">100.00%</td><td class="num">49,239</td><td class="num">747</td><td class="num">2.17%</td><td class="num">$10,711.78</td><td class="num">$14.34</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>iOS vs Web 投入产出 (4 月)</h3>
+    <div class="grid grid-3">
+      <div class="stat tone-success"><div class="stat-value">40.96%</div><div class="stat-label">Total ROI</div></div>
+      <div class="stat tone-info"><div class="stat-value">31.02%</div><div class="stat-label">iOS ROI (花 $1 → 收 $0.31)</div></div>
+      <div class="stat tone-success"><div class="stat-value">97.28%</div><div class="stat-label">Web ROI (3.1× iOS · 接近回本)</div></div>
+    </div>
+    <div class="grid grid-3">
+      <div class="stat"><div class="stat-value">$1.05</div><div class="stat-label">Total CPI</div></div>
+      <div class="stat"><div class="stat-value">$3.05</div><div class="stat-label">iOS CPI</div></div>
+      <div class="stat"><div class="stat-value">$0.22</div><div class="stat-label">Web CPI</div></div>
+    </div>
+    <div class="grid grid-3">
+      <div class="stat"><div class="stat-value">$34.40</div><div class="stat-label">Total CPA</div></div>
+      <div class="stat"><div class="stat-value">$44.99</div><div class="stat-label">iOS CPA</div></div>
+      <div class="stat tone-success"><div class="stat-value">$14.74</div><div class="stat-label">Web CPA</div></div>
+    </div>
+
+    <h3>4 月 流量效率（基于 TT 13.5M views）</h3>
+    <div class="grid grid-3">
+      <div class="stat tone-info"><div class="stat-value">5.16</div><div class="stat-label">IPM (1000 views → 5 installs)</div></div>
+      <div class="stat tone-success"><div class="stat-value">$2.23</div><div class="stat-label">每千次播放营收</div></div>
+      <div class="stat"><div class="stat-value">0.16</div><div class="stat-label">每千次播放付费数</div></div>
+    </div>
+  </div>
+
+  <hr/>
+
+  <!-- ③ 4 月 分端 × 分渠道 -->
+  <div class="section">
+    <h2>③ 4 月 分端 × 分渠道</h2>
+    <p class="muted">按付费率从高到低排序。三个渠道的角色已经分化：</p>
+    <p class="muted-sm">• <strong>iOS Instagram 付费率 12.75%（全表最高）</strong>，是"单位价值最高、规模最小"的渠道（仅 2,995 用户）。收入 $5,484，对小流量盘子来说效率惊人。</p>
+    <p class="muted-sm">• <strong>TikTok 是绝对主力</strong>：跨端 23,597 用户（占 42%）、iOS 付费率 7.37% / Web 3.23%、合计收入 $16,529（占 4 月营收 55%）。<strong>规模大 + 付费率稳</strong>，是大盘的基本面。</p>
+    <p class="muted-sm">• <strong>Web YouTube 付费率最低（1.03%）但 ARPPU 最高（$16.31）</strong> —— YT 来的少数付费用户单人价值最高。虽然量不容易做大，但收入 $2,446 也证明"漏斗末端高价值用户"这个定位成立。</p>
+
+    <div class="table-wrap">
+      <table class="striped">
+        <thead><tr><th>平台</th><th>渠道</th><th class="num">用户</th><th class="num">付费</th><th class="num">付费率</th><th class="num">营收 ($)</th><th class="num">ARPPU ($)</th></tr></thead>
+        <tbody>
+          <tr class="tone-success"><td><span class="cell-pill ios">iOS</span></td><td class="bold">Instagram</td><td class="num">2,995</td><td class="num">382</td><td class="num">12.75%</td><td class="num">$5,483.66</td><td class="num">$14.36</td></tr>
+          <tr class="tone-success"><td><span class="cell-pill ios">iOS</span></td><td class="bold">TikTok</td><td class="num">10,308</td><td class="num">760</td><td class="num">7.37%</td><td class="num">$10,358.72</td><td class="num">$13.63</td></tr>
+          <tr class="tone-info"><td><span class="cell-pill web">Web</span></td><td class="bold">TikTok</td><td class="num">13,289</td><td class="num">429</td><td class="num">3.23%</td><td class="num">$6,170.60</td><td class="num">$14.38</td></tr>
+          <tr class="tone-info"><td><span class="cell-pill ios">iOS</span></td><td class="bold">YouTube</td><td class="num">8,208</td><td class="num">245</td><td class="num">2.98%</td><td class="num">$3,514.98</td><td class="num">$14.35</td></tr>
+          <tr class="tone-info"><td><span class="cell-pill web">Web</span></td><td class="bold">Instagram</td><td class="num">6,657</td><td class="num">168</td><td class="num">2.52%</td><td class="num">$2,094.74</td><td class="num">$12.47</td></tr>
+          <tr class="tone-warning"><td><span class="cell-pill web">Web</span></td><td class="bold">YouTube</td><td class="num">14,521</td><td class="num">150</td><td class="num">1.03%</td><td class="num">$2,446.44</td><td class="num">$16.31</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4 月 30 天日趋势</h3>
+    <p class="muted">4/13-4/15 峰值（单日 Total 接近 3,000 用户）、4/3-4/5 + 4/18 低谷、4/26 起回升稳定 1,500-2,000/天。</p>
+    <div class="chart-box">
+      <div class="chart-wrap h-220"><canvas id="aprWeekly"></canvas></div>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-title">4 月日趋势的关键背景：mini games 期</div>
+      <p>4 月初到 4 月中是 <strong>mini games</strong> 内容主推期，<strong>YouTube 流量猛增</strong>—— 大量百万级播放集中在这段时间。这也是 Total 用户在 W2-W3 (4/8-4/21) 上升到 2,051-2,166 日均的主要推手。</p>
+      <p>但 mini games 视频的特点是 <strong>高观看 + 低产品意图</strong>——用户主要为娱乐内容来，对产品记忆和转化贡献有限，所以 4 月 Web YouTube 付费率仅 1.03%，是全表最低。</p>
+      <p><strong>代表视频（YouTube · 4 月 mini games 期 · 模板编号）：</strong></p>
+      <p style="font-size: 12px;">
+        • Gawin Hsu · 4/4 · 1.77M views · <strong>I01</strong> · <a href="https://www.youtube.com/watch?v=oYroN6KecJo" target="_blank">Does this count as studying?</a><br/>
+        • Amyah Moore · 4/13 · 1.44M views · <strong>E08</strong> · <a href="https://www.youtube.com/watch?v=kbauVgrovs0" target="_blank">How to actually pull an all nighter</a><br/>
+        • Amyah Moore · 4/6 · 1.39M views · <strong>B01</strong> · <a href="https://www.youtube.com/watch?v=BMI9orpcUKQ" target="_blank">hands down the best method</a><br/>
+        • Vicki Yu · 4/6 · 1.15M views · <strong>I02</strong> · <a href="https://www.youtube.com/watch?v=x5veDWb5Sww" target="_blank">best of both worlds</a><br/>
+        • Vicki Yu · 4/13 · 1.12M views · <strong>G04</strong> · <a href="https://www.youtube.com/watch?v=_Qcx3uWDLCI" target="_blank">What do you think?</a><br/>
+        • Peyton Lopez · 4/6 · 906K views · <strong>E08</strong> · <a href="https://www.youtube.com/watch?v=q3jDfhXVBdc" target="_blank">#study</a><br/>
+        • Eliana Hosey · 4/10 · 595K views · <strong>I02</strong> · <a href="https://www.youtube.com/watch?v=ifYngqVYxjg" target="_blank">The color pen decides if I study or not!</a>
+      </p>
+      <p><strong>解读</strong>：mini games 大幅拉高了 4 月 Views 和品牌曝光（也是 4 月单贴均值 4,558 ✓ 达成 Final 目标的主要推手）。判断这段时间转化能跟上不仅是因为<strong>多视频在同一阶段集中爆发</strong>，更关键的是<strong>与学习强相关的 E 类模板（E08）</strong>和<strong>与产品结合紧密的 I01 / I02</strong> 都跑出来了，这两类内容让 YT 观众更容易因为"看到有用的学习工具"而进入产品。</p>
+    </div>
+  </div>
+
+  <hr/>
+
+  <!-- ④ 5/7-5/13 -->
+  <div class="section">
+    <h2>④ 5/7 - 5/13 最新一周（近况）</h2>
+    <div class="callout warning">
+      <div class="callout-title">数据完整性提醒</div>
+      <p>5 月用户点弹窗后还没过完整个付费周期 (D+5/D+15)，<strong>本段付费 / 收入仅作短期信号看，绝对值会偏低</strong>，6 月再回填。</p>
+      <p>另：5/13 PST 晚间点击的 24h 窗口还未全部闭合，付费数会被低估一点点（影响很小）。</p>
+    </div>
+
+    <h3>平台汇总</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>平台</th><th class="num">用户</th><th class="num">注册</th><th class="num">付费</th><th class="num">付费率</th><th class="num">营收 ($)</th><th class="num">ARPPU ($)</th></tr></thead>
+        <tbody>
+          <tr class="tone-info"><td class="bold">Total</td><td class="num bold">10,196</td><td class="num">9,567</td><td class="num">410</td><td class="num">4.02%</td><td class="num">$1,753.38</td><td class="num">$4.28</td></tr>
+          <tr><td class="bold">iOS</td><td class="num">4,142</td><td class="num">3,513</td><td class="num">255</td><td class="num">6.16%</td><td class="num">$845.95</td><td class="num">$3.32</td></tr>
+          <tr><td class="bold">Web</td><td class="num">6,054</td><td class="num">6,054</td><td class="num">155</td><td class="num">2.56%</td><td class="num">$907.43</td><td class="num">$5.85</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>分端 × 分渠道</h3>
+    <div class="table-wrap">
+      <table class="striped">
+        <thead><tr><th>平台</th><th>渠道</th><th class="num">用户</th><th class="num">付费</th><th class="num">付费率</th><th class="num">营收 ($)</th><th class="num">ARPPU ($)</th></tr></thead>
+        <tbody>
+          <tr class="tone-success"><td><span class="cell-pill ios">iOS</span></td><td class="bold">Instagram</td><td class="num">694</td><td class="num">72</td><td class="num">10.37%</td><td class="num">$225.27</td><td class="num">$3.13</td></tr>
+          <tr class="tone-success"><td><span class="cell-pill ios">iOS</span></td><td class="bold">TikTok</td><td class="num">2,173</td><td class="num">148</td><td class="num">6.81%</td><td class="num">$525.03</td><td class="num">$3.55</td></tr>
+          <tr class="tone-info"><td><span class="cell-pill web">Web</span></td><td class="bold">TikTok</td><td class="num">2,750</td><td class="num">94</td><td class="num">3.42%</td><td class="num">$297.06</td><td class="num">$3.16</td></tr>
+          <tr class="tone-info"><td><span class="cell-pill web">Web</span></td><td class="bold">Instagram</td><td class="num">1,287</td><td class="num">39</td><td class="num">3.03%</td><td class="num">$221.60</td><td class="num">$5.68</td></tr>
+          <tr class="tone-info"><td><span class="cell-pill ios">iOS</span></td><td class="bold">YouTube</td><td class="num">1,275</td><td class="num">35</td><td class="num">2.75%</td><td class="num">$95.65</td><td class="num">$2.73</td></tr>
+          <tr class="tone-warning"><td><span class="cell-pill web">Web</span></td><td class="bold">YouTube</td><td class="num">2,017</td><td class="num">22</td><td class="num">1.09%</td><td class="num">$388.77</td><td class="num">$17.67</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>跟 4 月日均对比</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>指标</th><th class="num">4 月日均</th><th class="num">5/7-5/13 日均</th><th class="num">变化</th></tr></thead>
+        <tbody>
+          <tr><td class="bold">Total 用户</td><td class="num">1,866</td><td class="num">1,457</td><td class="num"><span class="pill warning">-22%</span></td></tr>
+          <tr><td class="bold">Total 付费</td><td class="num">58</td><td class="num">59</td><td class="num"><span class="pill neutral">持平</span></td></tr>
+          <tr><td class="bold">Total 付费率</td><td class="num">3.12%</td><td class="num">4.02%</td><td class="num"><span class="pill success">+29%</span></td></tr>
+          <tr><td class="bold">Total 营收</td><td class="num">$231</td><td class="num">$250</td><td class="num"><span class="pill success">+8%</span></td></tr>
+          <tr><td class="bold">iOS 付费率</td><td class="num">5.29%</td><td class="num">6.16%</td><td class="num"><span class="pill success">+16%</span></td></tr>
+          <tr><td class="bold">Web 付费率</td><td class="num">1.76%</td><td class="num">2.56%</td><td class="num"><span class="pill success">+45%</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout success">
+      <div class="callout-title">近况关键信号：流量降但效率升</div>
+      <p>流量下降 22%（1,866 → 1,457 日均用户），但 <strong>付费率反向上升 29%</strong>（3.12% → 4.02%），净营收还涨 8%。iOS Instagram 付费率 <strong>10.37%</strong>（跟 4 月 10.48% 几乎一致，sweet spot 稳定），Web YouTube ARPPU 飙到 <strong>$17.67（4 月是 $6.49，翻 2.7×）</strong>。</p>
+      <p><strong>解读</strong>：项目进入"精筛阶段"——量虽少，但留下来的用户质量更高、单人价值更高。这是健康信号。</p>
+    </div>
+  </div>
+
+  <hr/>
+
+  <!-- ⑤ 全周期累计 -->
+  <div class="section-divider">
+    <div class="pills">
+      <span class="pill success active">项目总账</span>
+      <span class="pill info">3 月 + 4 月 累计</span>
+      <span class="pill neutral">snapshot 5/14</span>
+    </div>
+    <h1>⑤ Spring Semester 全周期累计</h1>
+  </div>
+  <div class="callout info">
+    <div class="callout-title">累计口径说明</div>
+    <p>这一段是 <strong>3 月 + 4 月 两个月成熟数据的累计汇总</strong>。5 月数据观察期太短（5/7-5/13 一周也只看了 1-7 天），<strong>已剔除不并入累计</strong>，等 6 月再回填。</p>
+    <p><strong>观察期注意：</strong>3 月数据是 30 天观察周期（已成熟），4 月数据观察期 14-30 天。两个月观察期不一致，<strong>4 月数据还不够完整</strong>。</p>
+  </div>
+
+  <div class="section">
+    <h3>平台汇总</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>平台</th><th class="num">项目花费 ($)</th><th class="num">OB 弹窗</th><th class="num">注册</th><th class="num">注册率</th><th class="num">预估 Install</th><th class="num">付费</th><th class="num">付费率</th><th class="num">营收 ($)</th><th class="num">ARPPU ($)</th></tr></thead>
+        <tbody>
+          <tr class="tone-info"><td class="bold">Total</td><td class="num bold">$135,956</td><td class="num">98,246</td><td class="num">93,005</td><td class="num">94.66%</td><td class="num">167,603</td><td class="num">4,193</td><td class="num">4.27%</td><td class="num">$65,005.44</td><td class="num">$15.50</td></tr>
+          <tr><td class="bold">iOS</td><td class="num">$115,562</td><td class="num">40,373</td><td class="num">35,132</td><td class="num">87.02%</td><td class="num">41,421</td><td class="num">2,830</td><td class="num">7.01%</td><td class="num">$46,552.57</td><td class="num">$16.45</td></tr>
+          <tr><td class="bold">Web</td><td class="num">$20,393</td><td class="num">57,873</td><td class="num">57,873</td><td class="num">100.00%</td><td class="num">126,182</td><td class="num">1,363</td><td class="num">2.36%</td><td class="num">$18,452.87</td><td class="num">$13.54</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>iOS vs Web 投入产出 (3 月 + 4 月 累计)</h3>
+    <div class="grid grid-3">
+      <div class="stat tone-success"><div class="stat-value">47.81%</div><div class="stat-label">Total ROI</div></div>
+      <div class="stat tone-info"><div class="stat-value">40.28%</div><div class="stat-label">iOS ROI (花 $1 → 收 $0.40)</div></div>
+      <div class="stat tone-success"><div class="stat-value">90.49%</div><div class="stat-label">Web ROI (2.2× iOS · 接近回本)</div></div>
+    </div>
+    <div class="grid grid-3">
+      <div class="stat"><div class="stat-value">$0.81</div><div class="stat-label">Total CPI (花费/Install)</div></div>
+      <div class="stat"><div class="stat-value">$2.79</div><div class="stat-label">iOS CPI</div></div>
+      <div class="stat"><div class="stat-value">$0.16</div><div class="stat-label">Web CPI</div></div>
+    </div>
+    <div class="grid grid-3">
+      <div class="stat tone-danger"><div class="stat-value">$32.43</div><div class="stat-label">Total CPA (花费/付费)</div></div>
+      <div class="stat"><div class="stat-value">$40.84</div><div class="stat-label">iOS CPA</div></div>
+      <div class="stat tone-success"><div class="stat-value">$14.96</div><div class="stat-label">Web CPA</div></div>
+    </div>
+
+    <h3>分端 × 分渠道</h3>
+    <div class="table-wrap">
+      <table class="striped">
+        <thead><tr><th>平台</th><th>渠道</th><th class="num">OB 用户</th><th class="num">付费</th><th class="num">付费率</th><th class="num">营收 ($)</th><th class="num">ARPPU ($)</th></tr></thead>
+        <tbody>
+          <tr class="tone-success"><td><span class="cell-pill ios">iOS</span></td><td class="bold">Instagram</td><td class="num">6,431</td><td class="num">725</td><td class="num">11.27%</td><td class="num">$12,170.66</td><td class="num">$16.79</td></tr>
+          <tr class="tone-success"><td><span class="cell-pill ios">iOS</span></td><td class="bold">TikTok</td><td class="num">21,208</td><td class="num">1,637</td><td class="num">7.72%</td><td class="num">$25,801.72</td><td class="num">$15.76</td></tr>
+          <tr class="tone-info"><td><span class="cell-pill ios">iOS</span></td><td class="bold">YouTube</td><td class="num">13,010</td><td class="num">468</td><td class="num">3.60%</td><td class="num">$8,579.98</td><td class="num">$18.33</td></tr>
+          <tr class="tone-info"><td><span class="cell-pill web">Web</span></td><td class="bold">TikTok</td><td class="num">25,261</td><td class="num">774</td><td class="num">3.06%</td><td class="num">$10,359.60</td><td class="num">$13.38</td></tr>
+          <tr class="tone-info"><td><span class="cell-pill web">Web</span></td><td class="bold">Instagram</td><td class="num">12,882</td><td class="num">349</td><td class="num">2.71%</td><td class="num">$4,351.74</td><td class="num">$12.47</td></tr>
+          <tr class="tone-warning"><td><span class="cell-pill web">Web</span></td><td class="bold">YouTube</td><td class="num">19,730</td><td class="num">240</td><td class="num">1.22%</td><td class="num">$3,741.44</td><td class="num">$15.59</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <hr/>
+
+  <!-- ⑥ TT 视频分档 -->
+  <div class="section">
+    <h2>⑥ TT 视频分档 (3/4 - 5/12 · 去 trend + 手播口径)</h2>
+    <p class="muted">100K+ 仅 33 条 (0.54%) 但是 Views 的最大贡献源；10K+ 腰部条数仅 3.4%，是当前最大缺口。</p>
+    <p class="muted-sm">口径：去 trend + 手播（6,074 条 · 28.22M）。含全部视频的 TikTok 原始播放为 46.35M；全平台原始总播放 117.6M（TT 46.35M / IG 33.84M / YT 37.41M）。</p>
+    <div class="grid grid-2-12">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>档位</th><th class="num">条数</th><th class="num">占比</th></tr></thead>
+          <tbody>
+            <tr class="tone-neutral"><td>&lt;5K</td><td class="num">5,537</td><td class="num">91.16%</td></tr>
+            <tr class="tone-warning"><td>5K-10K</td><td class="num">296</td><td class="num">4.87%</td></tr>
+            <tr class="tone-info"><td>10K-100K</td><td class="num">175</td><td class="num">2.88%</td></tr>
+            <tr class="tone-success"><td>100K+</td><td class="num">33</td><td class="num">0.54%</td></tr>
+            <tr><td class="bold">合计</td><td class="num bold">6,074</td><td class="num bold">100.00%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="chart-box">
+        <div class="chart-wrap h-260"><canvas id="tierPie"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <hr/>
+
+  <!-- ⑦ 花费结构 + Coach -->
+  <div class="section">
+    <h2>⑦ 花费结构 + Coach 人力成本剥离</h2>
+    <p class="muted">毛花费 $201,425 包含外部 Coach 人力成本 $13,045（属人力 / 服务成本，不计入投放 ROI），剥离后项目净花费 <strong>$188,380</strong>。</p>
+    <div class="chart-box">
+      <div class="chart-wrap h-220"><canvas id="spendLine"></canvas></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>双周区间</th><th class="num">天数</th><th class="num">毛花费 ($)</th><th class="num">Coach ($)</th><th class="num">项目净花费 ($)</th><th class="num">净日均</th></tr></thead>
+        <tbody>
+          <tr><td>3/4 - 3/10*</td><td class="num">7</td><td class="num">$16,313</td><td class="num">-$275</td><td class="num bold">$16,038</td><td class="num">$2,291/天</td></tr>
+          <tr><td>3/11 - 3/24</td><td class="num">14</td><td class="num">$33,086</td><td class="num">-$550</td><td class="num bold">$32,536</td><td class="num">$2,324/天</td></tr>
+          <tr><td>3/25 - 4/07</td><td class="num">14</td><td class="num">$36,037</td><td class="num">-$2,235</td><td class="num bold">$33,802</td><td class="num">$2,414/天</td></tr>
+          <tr><td>4/08 - 4/21</td><td class="num">14</td><td class="num">$43,457</td><td class="num">-$3,850</td><td class="num bold">$39,607</td><td class="num">$2,829/天</td></tr>
+          <tr><td>4/22 - 5/05</td><td class="num">14</td><td class="num">$49,702</td><td class="num">-$4,090</td><td class="num bold">$45,612</td><td class="num">$3,258/天</td></tr>
+          <tr><td>5/06 - 5/12*</td><td class="num">7</td><td class="num">$22,830</td><td class="num">-$2,045</td><td class="num bold">$20,785</td><td class="num">$2,969/天</td></tr>
+          <tr class="tone-info"><td class="bold">合计</td><td class="num bold">70</td><td class="num bold">$201,425</td><td class="num bold">-$13,045</td><td class="num bold">$188,380</td><td class="num bold">$2,691/天</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>外部 Coach 人力成本（单独披露）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>双周区间</th><th class="num">天数</th><th class="num">Coach 成本 ($)</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td>2/25 - 3/24</td><td class="num">28</td><td class="num">$1,100</td><td>复盘期内 3/4-3/24 落入 21 天 ($825)</td></tr>
+          <tr><td>3/25 - 4/07</td><td class="num">14</td><td class="num">$2,235</td><td></td></tr>
+          <tr><td>4/08 - 4/21</td><td class="num">14</td><td class="num">$3,850</td><td></td></tr>
+          <tr><td>4/22 - 5/05</td><td class="num">14</td><td class="num">$4,090</td><td>峰值</td></tr>
+          <tr><td>5/06 - 5/12</td><td class="num">7</td><td class="num">$2,045</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <hr/>
+
+  <!-- ⑧ 关键发现 -->
+  <div class="section">
+    <h2>⑧ 关键发现</h2>
+
+    <div class="callout success">
+      <div class="callout-title">4 月 ROI 40.96% — Web 接近回本，整体进入正向回报区间</div>
+      <p>4 月（snapshot 5/14，平均观察期 ~30 天）项目花费 $73,409 → 累计收入 $30,069，<strong>Total ROI 40.96%</strong>。其中 <strong>Web ROI 97.28%（几乎回本）</strong>，iOS ROI 31.02%。</p>
+      <p><strong>关键背景</strong>：4 月用户的付费还在累积中。项目<strong>已经走出了"光投不收"阶段</strong>。</p>
+      <p>对比 3 月 ROI 56%（之前已单独复盘），4 月 ROI 41% 看似下降，实际是：① 3 月观察期更长更成熟；② 4 月是规模化期，新增用户单人价值（ARPPU $14.09）略低于 3 月（$16.97）。不是效率衰退，是 scaling 的必然代价。</p>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-title">平台分工已经清晰</div>
+      <p><strong>TikTok = 转化引擎</strong>：全周期播放 <strong>46.35M（三平台最高）</strong>、ER 7.79%（3× 其他平台）、独占 Saves 信号、跨端收入 $16,529（占 4 月营收 55%）。iOS TT 付费率 7.37%、Web TT 3.23%、双端 ARPPU 都在 $13-14。</p>
+      <p><strong>YouTube = 曝光放大器 + 高价值漏斗末端</strong>：全周期播放 <strong>37.41M</strong>，4 月 mini games 期集中冲高（4/1-5/13 约 24M）、付费率最低，但 Web YT ARPPU $16.31（全表最高）。少数付费用户单人价值领跑。</p>
+      <p><strong>Instagram = 沉默的转化王</strong>：全周期播放 <strong>33.84M</strong>，用户量最小（iOS IG 仅 2,995 用户），但 <strong>iOS IG 付费率 12.75%</strong>（全表最高 sweet spot）、ARPPU $14.36；5 月仍稳定 10.37%。</p>
+    </div>
+
+    <div class="callout warning">
+      <div class="callout-title">OKR 缺口：炮灰率结构性偏高 + 爆款必须保证转化</div>
+      <p>4 月 vs Final 目标：单贴均值 ✓ 达成；但 10K+ 腰部仅 18.41%、100K+ 爆款 34.09%、&lt;5K 炮灰率仍高于 ≤85% 目标 6.23 pts。</p>
+      <p><strong>炮灰率高是上人节奏的副作用，不是质量问题</strong>——大部分校园大使从开始发口播到出数据有 4-6 周的爬升周期。4 月集中上人 + 接入外部 Coach 后新人短期内大量贡献 &lt;5K 视频，自然会推高炮灰率，这是结构性的。<strong>解决方法是项目启动前就先找准画像、储备后备军</strong>——下个 semester 应在开学正式发口播视频前 2 周完成储备池，让新人正式上人时已过初筛 / 训练。</p>
+      <p><strong>爆款单独冲条数没有意义，必须同步保证转化率</strong>——4 月 mini games 期 YT 单条百万级播放但付费率仅 1.03%，证明"爆款 ≠ 转化"。下阶段冲 100K+ 时要明确"曝光内容"（YT 长视频、mini games）和"转化内容"（TT 短梗 + 产品弱露出，如 Anderson Lee / Sherry Zhuo 风格）的分工，而不是只看条数。</p>
+    </div>
+
+    <div class="callout success">
+      <div class="callout-title">5月初的新信号：进入'精筛阶段'</div>
+      <p>5/7-5/13 跟 4 月日均对比：流量 -22%，但<strong>付费率 +29%</strong>、营收 +8%、Web 付费率 +45%。单位流量价值在上升，下阶段可以减少铺量、增加精准内容投入。</p>
+      <p>注：5 月用户的付费还在累积中，6 月再回填后真实表现预计会更好。</p>
+    </div>
+  </div>
+
+  <footer>
+    <span>校园大使 Spring Semester 复盘 · 数据截至 2026-05-14 · 全平台总播放 117.6M (TT 46.35M / IG 33.84M / YT 37.41M)</span>
+    <span>Cici Wang · Solvely Growth Ops</span>
+  </footer>
+
+</div>
+
+<script>
+Chart.defaults.font.family = '"Inter", "Noto Sans SC", system-ui, sans-serif';
+Chart.defaults.font.size = 11;
+Chart.defaults.color = '#585858';
+
+const palette = {
+  accent: '#2563eb', accentBg: 'rgba(37, 99, 235, 0.12)',
+  info: '#0ea5e9', infoBg: 'rgba(14, 165, 233, 0.15)',
+  success: '#16a34a', successBg: 'rgba(22, 163, 74, 0.18)',
+  warning: '#d97706', warningBg: 'rgba(217, 119, 6, 0.18)',
+  danger: '#dc2626', dangerBg: 'rgba(220, 38, 38, 0.15)',
+  neutral: '#a3a3a3', neutralBg: 'rgba(163, 163, 163, 0.18)',
+};
+
+const commonAxes = {
+  x: { grid: { display: false }, ticks: { color: '#8a8a8a' } },
+  y: { grid: { color: '#f0f0f0' }, ticks: { color: '#8a8a8a' }, beginAtZero: true },
+};
+
+// 全平台播放规模 Doughnut
+new Chart(document.getElementById('platformPie'), {
+  type: 'doughnut',
+  data: {
+    labels: ['TikTok', 'Instagram', 'YouTube'],
+    datasets: [{
+      data: [46.35, 33.84, 37.41],
+      backgroundColor: ['rgba(17,24,39,0.85)', 'rgba(225,48,108,0.82)', 'rgba(255,0,0,0.78)'],
+      borderColor: ['#111827', '#e1306c', '#ff0000'],
+      borderWidth: 2,
+      hoverOffset: 8,
+    }],
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    cutout: '58%',
+    plugins: {
+      legend: { position: 'right', labels: { boxWidth: 12, padding: 12, color: '#585858' } },
+      tooltip: { callbacks: { label: ctx => `${ctx.label}: ${ctx.parsed}M (${(ctx.parsed / 117.6 * 100).toFixed(1)}%)` } },
+      title: { display: true, text: '全平台总播放 117.6M', color: '#1a1a1a', font: { size: 13, weight: '600' }, padding: { bottom: 10 } },
+    },
+  },
+});
+
+// ③ 4月日趋势
+new Chart(document.getElementById('aprWeekly'), {
+  type: 'line',
+  data: {
+    labels: ['W1 (4/1-4/7)','W2 (4/8-4/14)','W3 (4/15-4/21)','W4 (4/22-4/28)','W5 (4/29-4/30)'],
+    datasets: [
+      { label: '日均用户', data: [1374, 2051, 2166, 1917, 1959], borderColor: palette.accent, backgroundColor: palette.accentBg, fill: false, tension: 0.25, borderWidth: 2, yAxisID: 'y' },
+      { label: '日均营收 ($)', data: [137, 230, 290, 254, 288], borderColor: palette.success, backgroundColor: palette.successBg, fill: false, tension: 0.25, borderWidth: 2, yAxisID: 'y1' },
+    ],
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { boxWidth: 10, padding: 10 } } },
+    scales: {
+      x: commonAxes.x,
+      y: { ...commonAxes.y, position: 'left', ticks: { color: '#8a8a8a' } },
+      y1: { ...commonAxes.y, position: 'right', grid: { display: false }, ticks: { color: '#8a8a8a', callback: v => '$' + v } },
+    },
+  },
+});
+
+// ⑥ TT 视频分档 Pie
+new Chart(document.getElementById('tierPie'), {
+  type: 'doughnut',
+  data: {
+    labels: ['<5K 炮灰', '5K-10K', '10K-100K 腰部', '100K+ 爆款'],
+    datasets: [{
+      data: [5537, 296, 175, 33],
+      backgroundColor: [palette.neutralBg, palette.warningBg, palette.infoBg, palette.successBg],
+      borderColor: [palette.neutral, palette.warning, palette.info, palette.success],
+      borderWidth: 2,
+      hoverOffset: 8,
+    }],
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    cutout: '60%',
+    plugins: {
+      legend: { position: 'right', labels: { boxWidth: 12, padding: 12, color: '#585858' } },
+      tooltip: { callbacks: { label: ctx => `${ctx.label}: ${ctx.parsed.toLocaleString()} 条 (${(ctx.parsed/6074*100).toFixed(2)}%)` } },
+    },
+  },
+});
+
+// ⑦ 花费趋势
+new Chart(document.getElementById('spendLine'), {
+  type: 'line',
+  data: {
+    labels: ['3/4 - 3/10*','3/11 - 3/24','3/25 - 4/07','4/08 - 4/21','4/22 - 5/05','5/06 - 5/12*'],
+    datasets: [
+      { label: '毛花费 ($)', data: [16313, 33086, 36037, 43457, 49702, 22830], borderColor: palette.neutral, backgroundColor: 'transparent', fill: false, tension: 0.25, borderWidth: 1.8, borderDash: [4, 4] },
+      { label: '项目净花费 ($)', data: [16038, 32536, 33802, 39607, 45612, 20785], borderColor: palette.accent, backgroundColor: palette.accentBg, fill: true, tension: 0.25, borderWidth: 2 },
+    ],
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { boxWidth: 12, padding: 12 } } },
+    scales: {
+      x: commonAxes.x,
+      y: { ...commonAxes.y, ticks: { color: '#8a8a8a', callback: v => '$' + (v/1000) + 'K' } },
+    },
+  },
+});
+</script>
+</body>
+</html>
